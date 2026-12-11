@@ -64,7 +64,7 @@
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "devDependencies": {
-    "vercel": "^66.2.0"
+    "vercel": "^68.7.0"
   },
   "publishConfig": {
     "access": "public"
