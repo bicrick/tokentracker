@@ -9,6 +9,7 @@ export const TOOL_NAMES = {
   cursor: 'Cursor',
   opencode: 'OpenCode',
   'gemini-cli': 'Gemini CLI',
+  antigravity: 'Antigravity',
   'copilot-cli': 'Copilot CLI',
   'deepseek-harness': 'DeepSeek Harness',
   cline: 'Cline',

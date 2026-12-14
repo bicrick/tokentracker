@@ -20,7 +20,7 @@
 
 ---
 
-Every AI token you spend, across Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot and more, on every machine, as one API. Stored in a repo on your own GitHub. Free, no account.
+Every AI token you spend, across Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Antigravity, Copilot and more, on every machine, as one API. Stored in a repo on your own GitHub. Free, no account.
 
 ## Install
 

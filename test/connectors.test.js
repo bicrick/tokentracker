@@ -50,6 +50,15 @@ write('.gemini/tmp/proj1/chats/session-1.json', {
   ],
 });
 
+const agLog = '.gemini/antigravity/brain/conv1/.system_generated/logs';
+const agSteps = jsonl([
+  { step_index: 0, type: 'USER_INPUT', created_at: '2026-11-12T09:00:00Z' },
+  { step_index: 1, type: 'PLANNER_RESPONSE', created_at: '2026-11-12T09:00:01Z', model: 'gemini-4-neon-high',
+    input_tokens: 700, cache_read_tokens: 2000, output_tokens: 90 },
+]);
+write(`${agLog}/transcript_full.jsonl`, agSteps);
+write(`${agLog}/chunks/transcript_full/00000000.jsonl`, agSteps);
+
 const clineTask = 'Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/tasks/1731400000000';
 const linuxClineTask = '.config/Code/User/globalStorage/saoudrizwan.claude-dev/tasks/1731400000000';
 const winClineTask = 'AppData/Roaming/Code/User/globalStorage/saoudrizwan.claude-dev/tasks/1731400000000';
@@ -119,7 +128,7 @@ const sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0);
 test('auto-detects installed tools only', async () => {
   const { conns } = await run();
   const on = conns.filter((c) => c.enabled).map((c) => c.id).sort();
-  const expected = ['cline', 'codex', 'copilot-cli', 'deepseek-harness', 'gemini-cli'];
+  const expected = ['antigravity', 'cline', 'codex', 'copilot-cli', 'deepseek-harness', 'gemini-cli'];
   // Cline's fixture lives under the current platform's editor root
   assert.deepEqual(on, expected);
 });
@@ -138,6 +147,13 @@ test('gemini splits cached out of input and maps thoughts to reasoning', async (
   const [row] = byTool((await run()).rows, 'gemini-cli');
   assert.deepEqual([row.input, row.cacheRead, row.output, row.reasoning], [500, 300, 100, 40]);
   assert.equal(row.model, 'google/gemini-2.5-pro');
+});
+
+test('antigravity reads transcript_full once per conversation', async () => {
+  const rows = byTool((await run()).rows, 'antigravity');
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].input, rows[0].cacheRead, rows[0].output], [700, 2000, 90]);
+  assert.equal(rows[0].model, 'google/gemini-4-neon-high');
 });
 
 test('cline reads api_req_started and finds the model', async () => {

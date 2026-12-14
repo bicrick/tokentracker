@@ -1,6 +1,6 @@
 # tokentracker
 
-> tokentracker saves a user's AI coding token usage (daily totals per tool and model, on every machine) into a public repo on their own GitHub, `github.com/{handle}/tokentracker-data`, and publishes it as JSON on GitHub Pages. `{handle}` is the user's GitHub username, lowercase. There is no tokentracker account or database. Tools: Claude Code, Codex, OpenCode (incl. GitHub Copilot), Gemini CLI, Copilot CLI, DeepSeek Harness, Cline, Roo Code, Kilo Code, and Cursor (from its public profile).
+> tokentracker saves a user's AI coding token usage (daily totals per tool and model, on every machine) into a public repo on their own GitHub, `github.com/{handle}/tokentracker-data`, and publishes it as JSON on GitHub Pages. `{handle}` is the user's GitHub username, lowercase. There is no tokentracker account or database. Tools: Claude Code, Codex, OpenCode (incl. GitHub Copilot), Gemini CLI, Antigravity, Copilot CLI, DeepSeek Harness, Cline, Roo Code, Kilo Code, and Cursor (from its public profile).
 
 ## Install it for a user
 
@@ -43,7 +43,7 @@ Examples: `…/users/bicrick/usage?range=30d&group=week&split=tool`, `…/users/
 
 ## Semantics
 
-`tokens = input + output + reasoning + cacheRead + cacheWrite`; `input` excludes cached input; `responses` counts model calls. Dates are local calendar days on the machine. Tool ids: `claude-code, codex, opencode, gemini-cli, copilot-cli, deepseek-harness, cline, roo-code, kilo-code, cursor`. Model ids are `provider/name`.
+`tokens = input + output + reasoning + cacheRead + cacheWrite`; `input` excludes cached input; `responses` counts model calls. Dates are local calendar days on the machine. Tool ids: `claude-code, codex, opencode, gemini-cli, antigravity, copilot-cli, deepseek-harness, cline, roo-code, kilo-code, cursor`. Model ids are `provider/name`.
 
 ## More
 
